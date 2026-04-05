@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Meme Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="app-shell">
+        <aside class="controls-panel">
+            <div class="brand">
+                <h1>Meme Studio</h1>
+                <p>Create memes fast with modern controls.</p>
+            </div>
+
+            <nav class="quick-nav" aria-label="Editor navigation">
+                <button class="nav-btn active" data-target="section-image">Image</button>
+                <button class="nav-btn" data-target="section-text">Text</button>
+                <button class="nav-btn" data-target="section-style">Style</button>
+                <button class="nav-btn" data-target="section-export">Export</button>
+            </nav>
+
+            <div class="sections">
+                <section class="control-section active" id="section-image">
+                    <h2>Image Setup</h2>
+                    <label class="field-label" for="imageInput">Upload Image</label>
+                    <input type="file" id="imageInput" accept="image/*">
+
+                    <label class="field-label" for="templateSelect">Quick Template</label>
+                    <div class="row">
+                        <select id="templateSelect">
+                            <option value="">Choose a template...</option>
+                            <option value="sunset">Sunset Gradient</option>
+                            <option value="neon">Neon Night</option>
+                            <option value="comic">Comic Burst</option>
+                            <option value="minimal">Minimal Dark</option>
+                        </select>
+                        <button id="applyTemplateBtn" class="btn">Apply</button>
+                    </div>
+
+                    <label class="toggle-row" for="circleToggle">
+                        <input type="checkbox" id="circleToggle">
+                        <span>Circular Crop</span>
+                    </label>
+
+                    <button id="resetBtn" class="btn ghost">Reset Canvas</button>
+                </section>
+
+                <section class="control-section" id="section-text">
+                    <h2>Text Tools</h2>
+                    <div class="button-grid">
+                        <button id="addTextBtn" class="btn">Add Text</button>
+                        <button id="addTopTextBtn" class="btn">Add Top Text</button>
+                        <button id="addBottomTextBtn" class="btn">Add Bottom Text</button>
+                    </div>
+
+                    <label class="field-label" for="textEditor">Edit Selected Text</label>
+                    <input type="text" id="textEditor" placeholder="Select text on canvas, then type...">
+
+                    <div class="row compact">
+                        <button id="uppercaseBtn" class="case-btn active">UPPER</button>
+                        <button id="lowercaseBtn" class="case-btn">lower</button>
+                        <button id="normalBtn" class="case-btn">Normal</button>
+                    </div>
+
+                    <button id="deleteBtn" class="btn danger">Delete Selected Text</button>
+                </section>
+
+                <section class="control-section" id="section-style">
+                    <h2>Style</h2>
+                    <label class="field-label" for="fontSelect">Font</label>
+                    <select id="fontSelect">
+                        <option value="Impact">Impact</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Comic Sans MS">Comic Sans</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Palatino Linotype">Palatino</option>
+                    </select>
+
+                    <div class="row">
+                        <div class="stack">
+                            <label class="field-label" for="fontSizeRange">Text Size</label>
+                            <input type="range" id="fontSizeRange" min="20" max="180" value="64">
+                        </div>
+                        <div class="stack">
+                            <label class="field-label" for="strokeWidthRange">Outline</label>
+                            <input type="range" id="strokeWidthRange" min="0" max="12" value="5">
+                        </div>
+                    </div>
+
+                    <label class="field-label" for="textAlignSelect">Text Align</label>
+                    <select id="textAlignSelect">
+                        <option value="center">Center</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                    </select>
+
+                    <div class="row">
+                        <div class="stack">
+                            <label class="field-label" for="textColor">Text Color</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+                        <div class="stack">
+                            <label class="field-label" for="outlineColor">Outline Color</label>
+                            <input type="color" id="outlineColor" value="#000000">
+                        </div>
+                    </div>
+
+                    <label class="field-label" for="filterSelect">Image Filter</label>
+                    <select id="filterSelect">
+                        <option value="none">Normal</option>
+                        <option value="grayscale(100%)">Black & White</option>
+                        <option value="sepia(100%)">Sepia</option>
+                        <option value="invert(100%)">Invert</option>
+                        <option value="brightness(1.5)">Brighten</option>
+                        <option value="contrast(150%)">High Contrast</option>
+                        <option value="blur(5px)">Blur</option>
+                        <option value="hue-rotate(90deg)">Hue Rotate</option>
+                        <option value="saturate(200%)">Saturate</option>
+                        <option value="drop-shadow(5px 5px 5px rgba(0,0,0,0.5))">Drop Shadow</option>
+                    </select>
+                </section>
+
+                <section class="control-section" id="section-export">
+                    <h2>Export & Shortcuts</h2>
+                    <div class="row compact">
+                        <button id="undoBtn" class="btn ghost">Undo</button>
+                        <button id="redoBtn" class="btn ghost">Redo</button>
+                    </div>
+                    <button id="downloadBtn" class="btn success">Download Meme</button>
+                    <ul class="shortcuts">
+                        <li><span>Delete key</span><b>Remove selected text</b></li>
+                        <li><span>Ctrl/Cmd + S</span><b>Download image</b></li>
+                        <li><span>Ctrl/Cmd + N</span><b>Add new text</b></li>
+                        <li><span>Ctrl/Cmd + Z</span><b>Undo</b></li>
+                        <li><span>Ctrl/Cmd + Y</span><b>Redo</b></li>
+                    </ul>
+                </section>
+            </div>
+        </aside>
+
+        <main class="preview-panel">
+            <header class="preview-header">
+                <p id="statusText">Upload an image to start editing.</p>
+            </header>
+
+            <div class="canvas-card">
+                <div id="emptyState" class="empty-state">
+                    <h3>Drop your creativity here</h3>
+                    <p>Upload an image, add text, then drag text to position.</p>
+                </div>
+                <canvas id="memeCanvas"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
